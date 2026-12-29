@@ -69,10 +69,10 @@ download_video "31535576" "jeddah-corniche-mosque.mp4"
 
 # صور فوتوغرافية حقيقية لرجال ألمع والبلد؛ ستظهر بحركة تقريب/تحريك داخل Remotion.
 download_image \
-  "https://images.pexels.com/photos/35450189/pexels-photo-35450189.jpeg?cs=srgb&dl=pexels-mustafa-ahmed-1077802985-35450189.jpg&fm=jpg" \
+  "https://images.pexels.com/photos/35450189/pexels-photo-35450189/free-photo-of-historic-architecture-in-rijal-almaa-aseer-province.jpeg?auto=compress&dpr=1&h=1600&w=1200" \
   "rijal-almaa.jpg"
 download_image \
-  "https://images.pexels.com/photos/28506254/pexels-photo-28506254.jpeg?cs=srgb&dl=pexels-abdullah-alallah-314142096-28506254.jpg&fm=jpg" \
+  "https://images.pexels.com/photos/28506254/pexels-photo-28506254/free-photo-of-historic-architecture-in-al-balad-jeddah.jpeg?auto=compress&dpr=1&h=1600&w=1200" \
   "jeddah-balad-rawashin.jpg"
 download_image \
   "https://images.pexels.com/photos/36230499/pexels-photo-36230499/free-photo-of-traditional-architecture-in-jeddah-saudi-arabia.jpeg?auto=compress&dpr=1&h=1600&w=1200" \
