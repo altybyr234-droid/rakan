@@ -62,7 +62,7 @@ download_image() {
 echo "== تنزيل اللقطات الحقيقية =="
 download_video "34728592" "makkah-dusk.mp4"
 download_video "35593652" "jeddah-aerial.mp4"
-download_video "34747274" "jeddah-waterfront.mp4"
+download_video "31535575" "jeddah-waterfront.mp4"
 
 download_image "https://images.pexels.com/photos/35450193/pexels-photo-35450193.jpeg?cs=srgb&dl=pexels-mustafa-ahmed-1077802985-35450193.jpg&fm=jpg" "aseer-mountain.jpg"
 download_image "https://images.pexels.com/photos/35450189/pexels-photo-35450189.jpeg?cs=srgb&dl=pexels-mustafa-ahmed-1077802985-35450189.jpg&fm=jpg" "rijal-almaa.jpg"
