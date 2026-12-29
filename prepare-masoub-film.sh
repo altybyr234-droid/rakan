@@ -29,8 +29,10 @@ download_video() {
     "https://www.pexels.com/download/video/$id/" \
     --output "$target.part"
   mv "$target.part" "$target"
-  if [[ "$(file --brief --mime-type "$target")" != "video/mp4" ]]; then
-    echo "الملف الذي عاد ليس MP4 صالحًا: $name"
+  local mime
+  mime="$(file --brief --mime-type "$target")"
+  if [[ "$mime" != "video/mp4" && "$mime" != "application/octet-stream" && "$mime" != video/* ]]; then
+    echo "الملف الذي عاد ليس فيديو MP4 صالحًا (نوع الملف: $mime): $name"
     rm -f "$target"
     exit 1
   fi
@@ -62,11 +64,11 @@ download_video "34728592" "makkah-dusk.mp4"
 download_video "35593652" "jeddah-aerial.mp4"
 download_video "34747274" "jeddah-waterfront.mp4"
 
-download_image "https://images.pexels.com/photos/35450193/pexels-photo-35450193/free-photo-of-scenic-mountain-views-in-aseer-province.jpeg?auto=compress&dpr=1&h=750&w=1260" "aseer-mountain.jpg"
-download_image "https://images.pexels.com/photos/35450189/pexels-photo-35450189/free-photo-of-historic-architecture-in-rijal-almaa-aseer-province.jpeg?auto=compress&dpr=1&h=750&w=1260" "rijal-almaa.jpg"
-download_image "https://images.pexels.com/photos/28506254/pexels-photo-28506254/free-photo-of-historic-architecture-in-al-balad-jeddah.jpeg?auto=compress&dpr=1&h=750&w=1260" "jeddah-balad-rawashin.jpg"
-download_image "https://images.pexels.com/photos/36230499/pexels-photo-36230499/free-photo-of-traditional-architecture-in-jeddah-saudi-arabia.jpeg?auto=compress&dpr=1&h=750&w=1260" "jeddah-balad-details.jpg"
-download_image "https://images.pexels.com/photos/35890930/pexels-photo-35890930/free-photo-of-traditional-street-in-al-balad-jeddah.jpeg?auto=compress&dpr=1&h=750&w=1260" "jeddah-balad-street.jpg"
+download_image "https://images.pexels.com/photos/35450193/pexels-photo-35450193.jpeg?cs=srgb&dl=pexels-mustafa-ahmed-1077802985-35450193.jpg&fm=jpg" "aseer-mountain.jpg"
+download_image "https://images.pexels.com/photos/35450189/pexels-photo-35450189.jpeg?cs=srgb&dl=pexels-mustafa-ahmed-1077802985-35450189.jpg&fm=jpg" "rijal-almaa.jpg"
+download_image "https://images.pexels.com/photos/28506254/pexels-photo-28506254.jpeg?cs=srgb&dl=pexels-abdullah-alallah-314142096-28506254.jpg&fm=jpg" "jeddah-balad-rawashin.jpg"
+download_image "https://images.pexels.com/photos/36230499/pexels-photo-36230499.jpeg?cs=srgb&dl=pexels-moph-36230499.jpg&fm=jpg" "jeddah-balad-details.jpg"
+download_image "https://images.pexels.com/photos/35890930/pexels-photo-35890930.jpeg?cs=srgb&dl=pexels-miguel-cuenca-67882473-35890930.jpg&fm=jpg" "jeddah-balad-street.jpg"
 download_image "https://upload.wikimedia.org/wikipedia/commons/6/64/Yemeni_Masoob.jpg" "masoub-plate.jpg"
 
 ABHA_AVAILABLE=false
@@ -296,7 +298,7 @@ export const MasoubFilm: React.FC = () => (
         media="makkah-dusk.mp4"
         kind="video"
         kicker="حكايات من زمان"
-        caption="المعصوب من الأكلات الشعبية المعروفة في جازان ومدن مكة."
+        caption="في جازان، فيه أكلة شعبية قريبة منه يسمّونها المرسة."
       />
     </Sequence>
     <Sequence name="04 - Recipes passed through generations" from={435} durationInFrames={180}>
@@ -316,7 +318,7 @@ export const MasoubFilm: React.FC = () => (
         media="jeddah-balad-street.jpg"
         kind="image"
         kicker="الحجاز وجدة"
-        caption="فيه من يربطه بالمطبخ اليمني، وفيه من يشوفه أكلة حجازية تطورت مع السنين."
+        caption="ومع مرور السنين، انتقلت طرق التحضير بين المناطق، وكل جيل أضاف لمسته."
       />
     </Sequence>
     <Sequence name="06 - Jeddah aerial" from={765} durationInFrames={90}>
@@ -326,7 +328,7 @@ export const MasoubFilm: React.FC = () => (
         kind="video"
         durationInFrames={90}
         kicker="جدة اليوم"
-        caption="ومع الوقت، انتقلت طريقته بين الناس، وكل جيل أضاف لمسته."
+        caption="ومع الوقت، صار المعصوب معروف في مكة والحجاز، ووصلت حكايته لجدة."
       />
     </Sequence>
     <Sequence name="07 - Jeddah waterfront" from={840} durationInFrames={105}>
@@ -336,7 +338,7 @@ export const MasoubFilm: React.FC = () => (
         kind="video"
         durationInFrames={105}
         kicker="من الماضي للحاضر"
-        caption="لين صار حاضر على سفرة الفطور في جدة، ولكل محل طريقته."
+        caption="وصار حاضر على سفرة الفطور، ولكل محل طريقته."
       />
     </Sequence>
     <Sequence name="08 - Real Masoub dish" from={930} durationInFrames={135}>
@@ -393,15 +395,15 @@ cat > "$PROJECT_DIR/VOICEOVER-MASOUB.txt" <<'TXT'
 قد سألت نفسك يوم من الأيام... المعصوب من وين جاء؟
 
 خلّنا نرجع شوي لزمان، ونبدأ رحلتنا من جنوب المملكة.
-المعصوب من الأكلات الشعبية المعروفة في جازان ومدن مكة، لكن بدايته بالضبط عليها أكثر من رواية.
-فيه من يربطه بالمطبخ اليمني، وفيه من يشوفه أكلة حجازية تطورت مع السنين.
-ومع الوقت، انتقلت طريقته بين الناس، وكل جيل أضاف لمسته.
-لين صار حاضر على سفرة الفطور في جدة، ولكل محل طريقته.
+في جازان، فيه أكلة شعبية قريبة منه يسمّونها المرسة.
+ومع مرور السنين، انتقلت طرق التحضير بين المناطق، وكل جيل أضاف لمسته.
+ومع الوقت، صار المعصوب معروف في مكة والحجاز، ووصلت حكايته لجدة.
+وصار حاضر على سفرة الفطور، ولكل محل طريقته.
 
 ودائمًا فيه سؤال يتكرر...
 إيش أفضل محل يسوي معصوب في جدة؟
 
-ملاحظة إنتاجية: بدء الفيلم من الجنوب اختيار بصري، وليس حكمًا بأن المعصوب نشأ في جنوب المملكة. المصادر التي روجعت تذكر وجوده التقليدي في مكة وجازان، وتوثّق اختلاف الروايات حول أصله.
+ملاحظة إنتاجية: بداية الفيلم من الجنوب هي بداية الرحلة البصرية. المرسة الجازانية أكلة قريبة من المعصوب، وليست توثيقًا بأن وصفة المعصوب الحالية نشأت في جازان.
 TXT
 
 cat > "$PROJECT_DIR/MEDIA-SOURCES.md" <<'MD'
@@ -427,7 +429,11 @@ Pexels states that its photos and videos can be used free for personal and comme
 - License: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
 - Required credit shown in the film: Food photo: SharabSalam / Wikimedia Commons / CC BY-SA 4.0
 - License link: https://creativecommons.org/licenses/by-sa/4.0/
-- The source file labels the pictured dish as Yemeni Masoob. It is used only as an illustrative photograph of the dish, not as evidence of the dish's origin in Saudi Arabia.
+- The source file labels the pictured dish as Yemeni Masoob. It is used only as an illustrative photograph of a related dish, not as evidence of the current Saudi recipe's origin.
+
+## Historical context used for narration
+- Saudi regional food coverage identifies masoub as a well-known dish in the Makkah Region: https://albiladdaily.com/2021/12/22/%D9%87%D9%88%D8%A7%D8%A9-%D8%A7%D9%84%D8%B7%D9%87%D9%8A-%D9%8A%D8%A8%D9%87%D8%B1%D9%88%D9%86-%D8%B2%D9%88%D8%A7%D8%B1-%D9%85%D9%87%D8%B1%D8%AC%D8%A7%D9%86-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1-%D8%A7%D9%84/
+- A contemporary food explainer notes that masoub's exact origin is disputed and that Jazan has a closely related dish called al-marsa: https://comesaudi.org/ar/taam/ma-huwa-al-masoub/
 
 ## User-provided footage
 If abha.mp4 already exists in public/media, the opening uses it. Confirm that you have permission to reuse that file in your public video. Otherwise the film falls back to the Aseer mountain photograph.
