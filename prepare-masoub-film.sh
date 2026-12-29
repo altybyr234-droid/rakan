@@ -271,17 +271,17 @@ const FilmShot: React.FC<FilmShotProps> = ({
 
 export const MasoubFilm: React.FC = () => (
   <AbsoluteFill style={{backgroundColor: "#17130f"}}>
-    <Sequence name="01 - Southern Saudi opening" from={0} durationInFrames={150}>
+    <Sequence name="01 - Southern Saudi opening" from={0} durationInFrames={165}>
       <FilmShot
         name="Southern Saudi mountains"
-        durationInFrames={150}
+        durationInFrames={165}
         media={ABHA_AVAILABLE ? "abha.mp4" : "aseer-mountain.jpg"}
         kind={ABHA_AVAILABLE ? "video" : "image"}
         kicker="جنوب المملكة"
         caption="قد سألت نفسك يوم من الأيام... المعصوب من وين جاء؟"
       />
     </Sequence>
-    <Sequence name="02 - Rijal Almaa" from={135} durationInFrames={150}>
+    <Sequence name="02 - Rijal Almaa" from={150} durationInFrames={150}>
       <FilmShot
         name="Rijal Almaa real photograph"
         durationInFrames={150}
@@ -291,77 +291,77 @@ export const MasoubFilm: React.FC = () => (
         caption="خلّنا نرجع شوي لزمان، ونبدأ رحلتنا من جنوب المملكة."
       />
     </Sequence>
-    <Sequence name="03 - Makkah at dusk" from={270} durationInFrames={180}>
+    <Sequence name="03 - Jazan Mersah" from={285} durationInFrames={150}>
+      <FilmShot
+        name="Real Jazan Mersah photograph"
+        durationInFrames={150}
+        media="marsa-jazan.jpg"
+        kind="image"
+        kicker="في جازان"
+        caption="في جازان فيه أكلة شعبية قديمة اسمها المرسة، قريبة من المعصوب."
+        credit="Photo: MrJoker07 / Wikimedia Commons / CC BY-SA 3.0"
+      />
+    </Sequence>
+    <Sequence name="04 - Makkah at dusk" from={420} durationInFrames={165}>
       <FilmShot
         name="Makkah at dusk"
-        durationInFrames={180}
+        durationInFrames={165}
         media="makkah-dusk.mp4"
         kind="video"
-        kicker="حكايات من زمان"
-        caption="في جازان، فيه أكلة شعبية قريبة منه يسمّونها المرسة."
+        kicker="مكة والحجاز"
+        caption="والمعصوب من الأكلات التقليدية المعروفة في مدن مكة وجازان."
       />
     </Sequence>
-    <Sequence name="04 - Recipes passed through generations" from={435} durationInFrames={180}>
+    <Sequence name="05 - Historic Jeddah architecture" from={570} durationInFrames={165}>
       <FilmShot
         name="Historic Jeddah architecture"
-        durationInFrames={180}
+        durationInFrames={165}
         media="jeddah-balad-rawashin.jpg"
         kind="image"
-        kicker="من جيل إلى جيل"
-        caption="لكن بدايته بالضبط عليها أكثر من رواية."
+        kicker="حكاية تنتقل"
+        caption="ومع مرور السنين، تنوّعت طرق تحضيره، وكل مكان صار له لمسته."
       />
     </Sequence>
-    <Sequence name="05 - Historic Jeddah streets" from={600} durationInFrames={180}>
+    <Sequence name="06 - Historic Jeddah streets" from={720} durationInFrames={165}>
       <FilmShot
         name="Historic Al-Balad street"
-        durationInFrames={180}
+        durationInFrames={165}
         media="jeddah-balad-street.jpg"
         kind="image"
-        kicker="الحجاز وجدة"
-        caption="ومع مرور السنين، انتقلت طرق التحضير بين المناطق، وكل جيل أضاف لمسته."
+        kicker="جدة التاريخية"
+        caption="لين وصلت الحكاية لحارات جدة القديمة."
       />
     </Sequence>
-    <Sequence name="06 - Jeddah aerial" from={765} durationInFrames={90}>
+    <Sequence name="07 - Jeddah aerial" from={870} durationInFrames={135}>
       <FilmShot
         name="Jeddah aerial cityscape"
         media="jeddah-aerial.mp4"
         kind="video"
-        durationInFrames={90}
+        durationInFrames={135}
         kicker="جدة اليوم"
-        caption="ومع الوقت، صار المعصوب معروف في مكة والحجاز، ووصلت حكايته لجدة."
+        caption="وصار المعصوب حاضر على سفرة الفطور في جدة."
       />
     </Sequence>
-    <Sequence name="07 - Jeddah waterfront" from={840} durationInFrames={105}>
+    <Sequence name="08 - Jeddah waterfront" from={990} durationInFrames={120}>
       <FilmShot
         name="Jeddah Corniche waterfront"
         media="jeddah-waterfront.mp4"
         kind="video"
+        durationInFrames={120}
+        kicker="كل مكان وله طريقته"
+        caption="وكل محل له لمسته الخاصة."
+      />
+    </Sequence>
+    <Sequence name="09 - Closing question" from={1095} durationInFrames={105}>
+      <FilmShot
+        name="Closing question over real Jazan Mersah photograph"
+        media="marsa-jazan.jpg"
+        kind="image"
         durationInFrames={105}
-        kicker="من الماضي للحاضر"
-        caption="وصار حاضر على سفرة الفطور، ولكل محل طريقته."
-      />
-    </Sequence>
-    <Sequence name="08 - Real Masoub dish" from={930} durationInFrames={135}>
-      <FilmShot
-        name="Real Masoub dish photograph"
-        media="masoub-plate.jpg"
-        kind="image"
-        durationInFrames={135}
-        kicker="مكونات بسيطة"
-        caption="خبز وموز وسمن وعسل... نكهة يعرفها أهل جدة."
-        credit="Food photo: SharabSalam / Wikimedia Commons / CC BY-SA 4.0"
-      />
-    </Sequence>
-    <Sequence name="09 - Closing question" from={1050} durationInFrames={150}>
-      <FilmShot
-        name="Closing question over real Masoub photograph"
-        media="masoub-plate.jpg"
-        kind="image"
-        durationInFrames={150}
         kicker="ودائمًا فيه سؤال يتكرر..."
         caption="إيش أفضل محل يسوي معصوب في جدة؟"
         emphasis
-        credit="Food photo: SharabSalam / Wikimedia Commons / CC BY-SA 4.0"
+        credit="Photo: MrJoker07 / Wikimedia Commons / CC BY-SA 3.0"
       />
     </Sequence>
   </AbsoluteFill>
@@ -404,41 +404,41 @@ cat > "$PROJECT_DIR/VOICEOVER-MASOUB.txt" <<'TXT'
 ودائمًا فيه سؤال يتكرر...
 إيش أفضل محل يسوي معصوب في جدة؟
 
-ملاحظة تاريخية: البداية من الجنوب اختيار بصري وسردي، وليست تأكيدًا أن المعصوب نشأ هناك. موسوعة المملكة تذكر المعصوب ضمن الأكلات التقليدية في مدن مكة وجازان، وتصف المرسة كوجبة جازانية قريبة منه.
+ملاحظة تاريخية: البداية من الجنوب اختيار بصري وسردي، وليست تأكيدًا أن المعصوب نشأ هناك. صورة المرسة الجازانية تُعرض كأكلة قريبة من المعصوب، وليست على أنها الطبق نفسه.
 TXT
 
 cat > "$PROJECT_DIR/MEDIA-SOURCES.md" <<'MD'
 # Masoub Film — media sources and licenses
 
-## Pexels media
-Pexels states that its photos and videos can be used free for personal and commercial projects, may be modified, and do not require attribution. Check the current license before publication: https://www.pexels.com/license/
+## Pexels footage and photographs
+Pexels states that its photos and videos can be used free for personal and commercial projects and may be modified. Review the current license before publishing: https://www.pexels.com/license/
 
 - Makkah at dusk video (34728592): https://www.pexels.com/video/panoramic-view-of-makkah-at-dusk-34728592/
-- Jeddah aerial cityscape video (35593652): https://www.pexels.com/video/aerial-view-of-jeddah-cityscape-in-saudi-arabia-35593652/
-- Jeddah Corniche waterfront video (34747274): https://www.pexels.com/video/scenic-view-of-jeddah-corniche-sea-and-skyline-34747274/
+- Jeddah aerial video (35593652): https://www.pexels.com/video/aerial-view-of-jeddah-cityscape-in-saudi-arabia-35593652/
+- Jeddah waterfront video (34747274): https://www.pexels.com/video/scenic-view-of-jeddah-corniche-sea-and-skyline-34747274/
 - Aseer mountain photograph (35450193): https://www.pexels.com/photo/scenic-mountain-views-in-aseer-province-35450193/
 - Rijal Almaa photograph (35450189): https://www.pexels.com/photo/historic-architecture-in-rijal-almaa-aseer-province-35450189/
 - Historic Jeddah photograph (28506254): https://www.pexels.com/photo/historic-architecture-in-al-balad-jeddah-28506254/
 - Historic Jeddah detail photograph (36230499): https://www.pexels.com/photo/traditional-architecture-in-jeddah-saudi-arabia-36230499/
 - Historic Jeddah street photograph (35890930): https://www.pexels.com/photo/traditional-street-in-al-balad-jeddah-35890930/
 
-## Real Jazan Mersah photograph — separate license
+## Jazan Mersah photograph — separate license
 - File: مرسه.JPG
-- Description: Jazan mersah, a traditional Southern Saudi dish closely related to masoub.
+- Description: Mersah, a traditional Southern Saudi dish from Jizan.
 - Author: MrJoker07
-- Source: https://commons.wikimedia.org/wiki/File:مرسه.JPG
+- Source page: https://commons.wikimedia.org/wiki/File:مرسه.JPG
 - Direct file: https://upload.wikimedia.org/wikipedia/commons/e/e7/مرسه.JPG
 - License: Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)
-- Required credit shown in the film: Photo: MrJoker07 / Wikimedia Commons / CC BY-SA 3.0
-- License link: https://creativecommons.org/licenses/by-sa/3.0/
-- This is a photograph of Jazan mersah, not a claim that it is identical to every regional version of masoub.
+- Credit shown on the image: Photo: MrJoker07 / Wikimedia Commons / CC BY-SA 3.0
+- License: https://creativecommons.org/licenses/by-sa/3.0/
+- Mersah is presented as a related Jazan dish, not claimed to be identical to every regional version of masoub.
 
-## Historical context used for narration
-- Saudi regional food coverage identifies masoub as a well-known dish in the Makkah Region: https://albiladdaily.com/2021/12/22/%D9%87%D9%88%D8%A7%D8%A9-%D8%A7%D9%84%D8%B7%D9%87%D9%8A-%D9%8A%D8%A8%D9%87%D8%B1%D9%88%D9%86-%D8%B2%D9%88%D8%A7%D8%B1-%D9%85%D9%87%D8%B1%D8%AC%D8%A7%D9%86-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1-%D8%A7%D9%84/
-- A contemporary food explainer notes that masoub's exact origin is disputed and that Jazan has a closely related dish called al-marsa: https://comesaudi.org/ar/taam/ma-huwa-al-masoub/
+## Historical framing
+- Saudi regional food coverage identifies masoub as a traditional food in the Makkah Region: https://albiladdaily.com/2021/12/22/%D9%87%D9%88%D8%A7%D8%A9-%D8%A7%D9%84%D8%B7%D9%87%D9%8A-%D9%8A%D8%A8%D9%87%D8%B1%D9%88%D9%86-%D8%B2%D9%88%D8%A7%D8%B1-%D9%85%D9%87%D8%B1%D8%AC%D8%A7%D9%86-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1-%D8%A7%D9%84/
+- Saudi Commons file description for mersah: https://commons.wikimedia.org/wiki/File:مرسه.JPG
 
 ## User-provided footage
-If abha.mp4 already exists in public/media, the opening uses it. Confirm that you have permission to reuse that file in your public video. Otherwise the film falls back to the Aseer mountain photograph.
+If abha.mp4 already exists in public/media, it will be used for the opening. Otherwise the composition falls back to the Aseer mountain photograph. Confirm you have permission to reuse the supplied file in your public video.
 MD
 
 GITIGNORE="$PROJECT_DIR/.gitignore"
