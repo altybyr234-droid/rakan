@@ -69,7 +69,7 @@ download_image "https://images.pexels.com/photos/35450189/pexels-photo-35450189.
 download_image "https://images.pexels.com/photos/28506254/pexels-photo-28506254.jpeg?cs=srgb&dl=pexels-abdullah-alallah-314142096-28506254.jpg&fm=jpg" "jeddah-balad-rawashin.jpg"
 download_image "https://images.pexels.com/photos/36230499/pexels-photo-36230499.jpeg?cs=srgb&dl=pexels-moph-36230499.jpg&fm=jpg" "jeddah-balad-details.jpg"
 download_image "https://images.pexels.com/photos/35890930/pexels-photo-35890930.jpeg?cs=srgb&dl=pexels-miguel-cuenca-67882473-35890930.jpg&fm=jpg" "jeddah-balad-street.jpg"
-download_image "https://upload.wikimedia.org/wikipedia/commons/6/64/Yemeni_Masoob.jpg" "masoub-plate.jpg"
+download_image "https://upload.wikimedia.org/wikipedia/commons/e/e7/%D9%85%D8%B1%D8%B3%D9%87.JPG" "marsa-jazan.jpg"
 
 ABHA_AVAILABLE=false
 if [[ -s "$MEDIA_DIR/abha.mp4" ]]; then
@@ -390,20 +390,21 @@ export const RemotionRoot: React.FC = () => (
 TSX
 
 cat > "$PROJECT_DIR/VOICEOVER-MASOUB.txt" <<'TXT'
-النص المقترح للتعليق الصوتي — 40 ثانية تقريبًا
+النص المقترح للتعليق الصوتي — حوالي 40 ثانية
 
 قد سألت نفسك يوم من الأيام... المعصوب من وين جاء؟
 
 خلّنا نرجع شوي لزمان، ونبدأ رحلتنا من جنوب المملكة.
-في جازان، فيه أكلة شعبية قريبة منه يسمّونها المرسة.
-ومع مرور السنين، انتقلت طرق التحضير بين المناطق، وكل جيل أضاف لمسته.
-ومع الوقت، صار المعصوب معروف في مكة والحجاز، ووصلت حكايته لجدة.
-وصار حاضر على سفرة الفطور، ولكل محل طريقته.
+في جازان فيه أكلة شعبية قديمة اسمها المرسة، قريبة من المعصوب؛ خبز ينهرس مع الموز، وينضاف له السمن والعسل.
+
+والمعصوب من الأكلات التقليدية المعروفة في مدن مكة وجازان، ومع مرور السنين تنوّعت طرق تحضيره، وكل مكان صار له لمسته.
+
+لين صار حاضر على سفرة الفطور في جدة.
 
 ودائمًا فيه سؤال يتكرر...
 إيش أفضل محل يسوي معصوب في جدة؟
 
-ملاحظة إنتاجية: بداية الفيلم من الجنوب هي بداية الرحلة البصرية. المرسة الجازانية أكلة قريبة من المعصوب، وليست توثيقًا بأن وصفة المعصوب الحالية نشأت في جازان.
+ملاحظة تاريخية: البداية من الجنوب اختيار بصري وسردي، وليست تأكيدًا أن المعصوب نشأ هناك. موسوعة المملكة تذكر المعصوب ضمن الأكلات التقليدية في مدن مكة وجازان، وتصف المرسة كوجبة جازانية قريبة منه.
 TXT
 
 cat > "$PROJECT_DIR/MEDIA-SOURCES.md" <<'MD'
@@ -421,15 +422,16 @@ Pexels states that its photos and videos can be used free for personal and comme
 - Historic Jeddah detail photograph (36230499): https://www.pexels.com/photo/traditional-architecture-in-jeddah-saudi-arabia-36230499/
 - Historic Jeddah street photograph (35890930): https://www.pexels.com/photo/traditional-street-in-al-balad-jeddah-35890930/
 
-## Real Masoub photograph — separate license
-- File: Yemeni Masoob.jpg
-- Author: SharabSalam
-- Source: https://commons.wikimedia.org/wiki/File:Yemeni_Masoob.jpg
-- Direct file: https://upload.wikimedia.org/wikipedia/commons/6/64/Yemeni_Masoob.jpg
-- License: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
-- Required credit shown in the film: Food photo: SharabSalam / Wikimedia Commons / CC BY-SA 4.0
-- License link: https://creativecommons.org/licenses/by-sa/4.0/
-- The source file labels the pictured dish as Yemeni Masoob. It is used only as an illustrative photograph of a related dish, not as evidence of the current Saudi recipe's origin.
+## Real Jazan Mersah photograph — separate license
+- File: مرسه.JPG
+- Description: Jazan mersah, a traditional Southern Saudi dish closely related to masoub.
+- Author: MrJoker07
+- Source: https://commons.wikimedia.org/wiki/File:مرسه.JPG
+- Direct file: https://upload.wikimedia.org/wikipedia/commons/e/e7/مرسه.JPG
+- License: Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)
+- Required credit shown in the film: Photo: MrJoker07 / Wikimedia Commons / CC BY-SA 3.0
+- License link: https://creativecommons.org/licenses/by-sa/3.0/
+- This is a photograph of Jazan mersah, not a claim that it is identical to every regional version of masoub.
 
 ## Historical context used for narration
 - Saudi regional food coverage identifies masoub as a well-known dish in the Makkah Region: https://albiladdaily.com/2021/12/22/%D9%87%D9%88%D8%A7%D8%A9-%D8%A7%D9%84%D8%B7%D9%87%D9%8A-%D9%8A%D8%A8%D9%87%D8%B1%D9%88%D9%86-%D8%B2%D9%88%D8%A7%D8%B1-%D9%85%D9%87%D8%B1%D8%AC%D8%A7%D9%86-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1-%D8%A7%D9%84/
@@ -441,7 +443,7 @@ MD
 
 GITIGNORE="$PROJECT_DIR/.gitignore"
 touch "$GITIGNORE"
-for pattern in "public/media/*.mp4" "public/media/*.mov" "public/media/*.jpg" "public/media/*.jpeg" "public/media/*.mp3" "public/media/*.wav"; do
+for pattern in "public/media/*.mp4" "public/media/*.mov" "public/media/*.jpg" "public/media/*.jpeg" "public/media/*.mp3" "public/media/*.wav" "out/*.mp4"; do
   grep -qxF "$pattern" "$GITIGNORE" || printf '%s\n' "$pattern" >> "$GITIGNORE"
 done
 
@@ -450,4 +452,10 @@ echo "اكتمل تجهيز مشروع حكاية المعصوب داخل my-vid
 echo "المقاطع والصور في: my-video/public/media"
 echo "الفيديو عمودي 1080x1920 ومدته 40 ثانية."
 echo "النص الصوتي محفوظ في my-video/VOICEOVER-MASOUB.txt"
-echo "لا يوجد تعليق صوتي مسجل بعد؛ أضف تسجيلك باسم public/media/voiceover.mp3 عندما ترسله."
+echo "لا يوجد تعليق صوتي مسجل بعد؛ أضف تسجيلك لاحقًا لمزامنته مع المشاهد."
+echo
+echo "== تصدير الفيديو النهائي =="
+mkdir -p "$PROJECT_DIR/out"
+(cd "$PROJECT_DIR" && npx remotion render MyComp out/masoub-film.mp4 --concurrency=2)
+echo
+echo "تم إنشاء الفيديو: my-video/out/masoub-film.mp4"
