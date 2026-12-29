@@ -7,7 +7,7 @@ MEDIA_DIR="$PROJECT_DIR/public/media"
 SRC_DIR="$PROJECT_DIR/src"
 
 if [[ ! -f "$PROJECT_DIR/package.json" || ! -d "$SRC_DIR" ]]; then
-  echo "لم أجد مشروع Remotion داخل my-video. افتح Codespaces من مستودع rakan ثم أعد المحاولة."
+  echo "لم أجد مشروع Remotion داخل my-video."
   exit 1
 fi
 
@@ -17,12 +17,10 @@ download_video() {
   local id="$1"
   local name="$2"
   local target="$MEDIA_DIR/$name"
-
   if [[ -s "$target" ]]; then
     echo "موجود مسبقًا: $name"
     return
   fi
-
   echo "تنزيل الفيديو: $name"
   curl --fail --location --retry 3 --retry-delay 2 \
     --connect-timeout 25 --max-time 300 \
@@ -30,10 +28,9 @@ download_video() {
     --referer "https://www.pexels.com/" \
     "https://www.pexels.com/download/video/$id/" \
     --output "$target.part"
-
   mv "$target.part" "$target"
   if [[ "$(file --brief --mime-type "$target")" != "video/mp4" ]]; then
-    echo "الملف الذي عاد من Pexels ليس MP4 صالحًا: $name"
+    echo "الملف الذي عاد ليس MP4 صالحًا: $name"
     rm -f "$target"
     exit 1
   fi
@@ -43,18 +40,15 @@ download_image() {
   local url="$1"
   local name="$2"
   local target="$MEDIA_DIR/$name"
-
   if [[ -s "$target" ]]; then
     echo "موجودة مسبقًا: $name"
     return
   fi
-
   echo "تنزيل الصورة: $name"
   curl --fail --location --retry 3 --retry-delay 2 \
     --connect-timeout 25 --max-time 180 \
     --user-agent "Mozilla/5.0" \
     "$url" --output "$target.part"
-
   mv "$target.part" "$target"
   if [[ "$(file --brief --mime-type "$target")" != "image/jpeg" ]]; then
     echo "الملف الذي عاد ليس JPEG صالحًا: $name"
@@ -63,29 +57,26 @@ download_image() {
   fi
 }
 
-# فيديوهات Pexels مجانية وفق ترخيص Pexels، للاستخدام المعدّل داخل هذا الفيلم.
+echo "== تنزيل اللقطات الحقيقية =="
 download_video "34728592" "makkah-dusk.mp4"
-download_video "31535576" "jeddah-corniche-mosque.mp4"
+download_video "35593652" "jeddah-aerial.mp4"
+download_video "34747274" "jeddah-waterfront.mp4"
 
-# صور فوتوغرافية حقيقية لرجال ألمع والبلد؛ ستظهر بحركة تقريب/تحريك داخل Remotion.
-download_image \
-  "https://images.pexels.com/photos/35450189/pexels-photo-35450189/free-photo-of-historic-architecture-in-rijal-almaa-aseer-province.jpeg?auto=compress&dpr=1&h=1600&w=1200" \
-  "rijal-almaa.jpg"
-download_image \
-  "https://images.pexels.com/photos/28506254/pexels-photo-28506254/free-photo-of-historic-architecture-in-al-balad-jeddah.jpeg?auto=compress&dpr=1&h=1600&w=1200" \
-  "jeddah-balad-rawashin.jpg"
-download_image \
-  "https://images.pexels.com/photos/36230499/pexels-photo-36230499/free-photo-of-traditional-architecture-in-jeddah-saudi-arabia.jpeg?auto=compress&dpr=1&h=1600&w=1200" \
-  "jeddah-balad-details.jpg"
+download_image "https://images.pexels.com/photos/35450193/pexels-photo-35450193.jpeg?cs=srgb&dl=pexels-mustafa-ahmed-1077802985-35450193.jpg&fm=jpg" "aseer-mountain.jpg"
+download_image "https://images.pexels.com/photos/35450189/pexels-photo-35450189.jpeg?cs=srgb&dl=pexels-mustafa-ahmed-1077802985-35450189.jpg&fm=jpg" "rijal-almaa.jpg"
+download_image "https://images.pexels.com/photos/28506254/pexels-photo-28506254.jpeg?cs=srgb&dl=pexels-abdullah-alallah-314142096-28506254.jpg&fm=jpg" "jeddah-balad-rawashin.jpg"
+download_image "https://images.pexels.com/photos/36230499/pexels-photo-36230499.jpeg?cs=srgb&dl=pexels-moph-36230499.jpg&fm=jpg" "jeddah-balad-details.jpg"
+download_image "https://images.pexels.com/photos/35890930/pexels-photo-35890930.jpeg?cs=srgb&dl=pexels-miguel-cuenca-67882473-35890930.jpg&fm=jpg" "jeddah-balad-street.jpg"
+download_image "https://upload.wikimedia.org/wikipedia/commons/6/64/Yemeni_Masoob.jpg" "masoub-plate.jpg"
 
 ABHA_AVAILABLE=false
 if [[ -s "$MEDIA_DIR/abha.mp4" ]]; then
   ABHA_AVAILABLE=true
+  echo "سيُستخدم المقطع المحلي abha.mp4 في الافتتاح."
 else
-  echo "تنبيه: لم أجد abha.mp4 داخل public/media؛ سيبدأ الفيلم بصورة رجال ألمع الحقيقية بدلًا منه."
+  echo "لم أجد abha.mp4؛ سيُستخدم تصوير جبال عسير الثابت بحركة سينمائية."
 fi
 
-# احتفظ بنسخة من ملفات القالب قبل التعديل.
 if [[ -f "$SRC_DIR/Composition.tsx" && ! -f "$SRC_DIR/Composition.before-masoub.tsx" ]]; then
   cp "$SRC_DIR/Composition.tsx" "$SRC_DIR/Composition.before-masoub.tsx"
 fi
@@ -108,32 +99,44 @@ import {
 
 const ABHA_AVAILABLE = __ABHA_AVAILABLE__;
 
-type ShotProps = {
+type FilmShotProps = {
   name: string;
   media: string;
   kind: "video" | "image";
   kicker: string;
   caption: string;
   emphasis?: boolean;
+  credit?: string;
 };
 
-const FilmShot: React.FC<ShotProps> = ({name, media, kind, kicker, caption, emphasis}) => {
+const FilmShot: React.FC<FilmShotProps> = ({
+  name,
+  media,
+  kind,
+  kicker,
+  caption,
+  emphasis,
+  credit,
+}) => {
   const frame = useCurrentFrame();
   const {durationInFrames} = useVideoConfig();
-
-  const fadeIn = interpolate(frame, [0, 18], [0, 1], {
+  const fadeIn = interpolate(frame, [0, 15], [0, 1], {
     easing: Easing.bezier(0.22, 1, 0.36, 1),
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
   const fadeOut = interpolate(
     frame,
-    [durationInFrames - 18, durationInFrames],
+    [durationInFrames - 15, durationInFrames],
     [1, 0],
     {extrapolateLeft: "clamp", extrapolateRight: "clamp"},
   );
-  const zoom = interpolate(frame, [0, durationInFrames], [1.035, 1.12], {
+  const zoom = interpolate(frame, [0, durationInFrames], [1.04, 1.12], {
     easing: Easing.bezier(0.22, 1, 0.36, 1),
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const pan = interpolate(frame, [0, durationInFrames], [14, -14], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -151,23 +154,27 @@ const FilmShot: React.FC<ShotProps> = ({name, media, kind, kicker, caption, emph
         <Img
           name={name}
           src={staticFile("media/" + media)}
-          style={{width: "100%", height: "100%", objectFit: "cover", scale: zoom}}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            scale: zoom,
+            translate: pan + "px 0px",
+          }}
         />
       )}
-
       <AbsoluteFill
         style={{
           background:
-            "linear-gradient(180deg, rgba(12,10,8,0.08) 0%, rgba(12,10,8,0.08) 42%, rgba(12,10,8,0.88) 100%)",
+            "linear-gradient(180deg, rgba(12,10,8,0.10) 0%, rgba(12,10,8,0.05) 35%, rgba(12,10,8,0.86) 100%)",
         }}
       />
-
       <div
         style={{
           position: "absolute",
-          top: 108,
-          right: 74,
-          left: 74,
+          top: 112,
+          right: 76,
+          left: 76,
           display: "flex",
           justifyContent: "flex-end",
         }}
@@ -176,23 +183,22 @@ const FilmShot: React.FC<ShotProps> = ({name, media, kind, kicker, caption, emph
           dir="rtl"
           lang="ar"
           style={{
-            color: "#f1d5a0",
+            color: "#e6c28e",
             fontFamily: "Tahoma, Arial, sans-serif",
             fontSize: 30,
             fontWeight: 700,
-            textShadow: "0 3px 16px rgba(0,0,0,0.55)",
+            textShadow: "0 3px 18px rgba(0,0,0,0.62)",
           }}
         >
           {kicker}
         </div>
       </div>
-
       <div
         style={{
           position: "absolute",
-          right: 72,
-          left: 72,
-          bottom: emphasis ? 250 : 220,
+          right: 76,
+          left: 76,
+          bottom: emphasis ? 270 : 236,
           textAlign: "right",
         }}
       >
@@ -202,10 +208,10 @@ const FilmShot: React.FC<ShotProps> = ({name, media, kind, kicker, caption, emph
           style={{
             color: "#ffffff",
             fontFamily: "Tahoma, Arial, sans-serif",
-            fontSize: emphasis ? 66 : 48,
+            fontSize: emphasis ? 68 : 51,
             fontWeight: 800,
             lineHeight: 1.48,
-            textShadow: "0 5px 24px rgba(0,0,0,0.65)",
+            textShadow: "0 5px 26px rgba(0,0,0,0.72)",
             maxWidth: 920,
             marginLeft: "auto",
           }}
@@ -216,24 +222,23 @@ const FilmShot: React.FC<ShotProps> = ({name, media, kind, kicker, caption, emph
           style={{
             marginTop: 30,
             marginLeft: "auto",
-            width: 112,
+            width: 116,
             height: 5,
             backgroundColor: "#c7a36b",
             borderRadius: 8,
           }}
         />
       </div>
-
       <div
         style={{
           position: "absolute",
           bottom: 82,
-          right: 72,
-          left: 72,
+          right: 76,
+          left: 76,
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          color: "rgba(255,255,255,0.76)",
+          color: "rgba(255,255,255,0.8)",
           fontFamily: "Tahoma, Arial, sans-serif",
           fontSize: 20,
         }}
@@ -241,86 +246,106 @@ const FilmShot: React.FC<ShotProps> = ({name, media, kind, kicker, caption, emph
         <span>RAKAN CREATIVE STUDIO</span>
         <span>حكاية المعصوب</span>
       </div>
+      {credit ? (
+        <div
+          dir="ltr"
+          style={{
+            position: "absolute",
+            left: 76,
+            right: 76,
+            bottom: 35,
+            color: "rgba(255,255,255,0.82)",
+            fontFamily: "Arial, sans-serif",
+            fontSize: 15,
+            textAlign: "left",
+          }}
+        >
+          {credit}
+        </div>
+      ) : null}
     </AbsoluteFill>
   );
 };
 
-export const MasoubFilm: React.FC = () => {
-  return (
-    <AbsoluteFill style={{backgroundColor: "#17130f"}}>
-      <Sequence name="01 - South opening" from={0} durationInFrames={180}>
-        <FilmShot
-          name="South Saudi opening"
-          media={ABHA_AVAILABLE ? "abha.mp4" : "rijal-almaa.jpg"}
-          kind={ABHA_AVAILABLE ? "video" : "image"}
-          kicker="جنوب المملكة"
-          caption="قد سألت نفسك يوم من الأيام... المعصوب من وين جاء؟"
-        />
-      </Sequence>
-
-      <Sequence name="02 - Rijal Almaa" from={165} durationInFrames={180}>
-        <FilmShot
-          name="Rijal Almaa real photograph"
-          media="rijal-almaa.jpg"
-          kind="image"
-          kicker="بين الجبال والقرى"
-          caption="خلّنا نبدأ رحلتنا من الجنوب، بين الجبال والقرى وحكايات الأكلات الشعبية."
-        />
-      </Sequence>
-
-      <Sequence name="03 - Makkah" from={330} durationInFrames={195}>
-        <FilmShot
-          name="Makkah at dusk"
-          media="makkah-dusk.mp4"
-          kind="video"
-          kicker="حكاية انتقلت مع السنين"
-          caption="وبداية المعصوب ما لها تاريخ واحد متفق عليه؛ الروايات تختلف."
-        />
-      </Sequence>
-
-      <Sequence name="04 - Historic Jeddah" from={510} durationInFrames={180}>
-        <FilmShot
-          name="Historic Jeddah rawashin"
-          media="jeddah-balad-rawashin.jpg"
-          kind="image"
-          kicker="من جيل إلى جيل"
-          caption="لكن طريقة تحضيره انتقلت بين الناس، وكل جيل أضاف لها لمسته."
-        />
-      </Sequence>
-
-      <Sequence name="05 - Al Balad details" from={675} durationInFrames={180}>
-        <FilmShot
-          name="Historic Jeddah architecture detail"
-          media="jeddah-balad-details.jpg"
-          kind="image"
-          kicker="الحجاز وجدة"
-          caption="ومع الوقت، وصلت الحكاية للحجاز... ثم أخذت مكانها في جدة."
-        />
-      </Sequence>
-
-      <Sequence name="06 - Jeddah today" from={840} durationInFrames={225}>
-        <FilmShot
-          name="Jeddah Corniche mosque"
-          media="jeddah-corniche-mosque.mp4"
-          kind="video"
-          kicker="جدة اليوم"
-          caption="واليوم، صار المعصوب حاضر على سفرة الفطور، ولكل محل طريقته."
-        />
-      </Sequence>
-
-      <Sequence name="07 - Closing question" from={1050} durationInFrames={150}>
-        <FilmShot
-          name="Closing question over real Al Balad image"
-          media="jeddah-balad-rawashin.jpg"
-          kind="image"
-          kicker="ودائمًا فيه سؤال يتكرر..."
-          caption="إيش أفضل محل يسوي معصوب في جدة؟"
-          emphasis
-        />
-      </Sequence>
-    </AbsoluteFill>
-  );
-};
+export const MasoubFilm: React.FC = () => (
+  <AbsoluteFill style={{backgroundColor: "#17130f"}}>
+    <Sequence name="01 - Southern Saudi opening" from={0} durationInFrames={150}>
+      <FilmShot
+        name="Southern Saudi mountains"
+        media={ABHA_AVAILABLE ? "abha.mp4" : "aseer-mountain.jpg"}
+        kind={ABHA_AVAILABLE ? "video" : "image"}
+        kicker="جنوب المملكة"
+        caption="قد سألت نفسك يوم من الأيام... المعصوب من وين جاء؟"
+      />
+    </Sequence>
+    <Sequence name="02 - Rijal Almaa" from={135} durationInFrames={150}>
+      <FilmShot
+        name="Rijal Almaa real photograph"
+        media="rijal-almaa.jpg"
+        kind="image"
+        kicker="بداية الرحلة"
+        caption="خلّنا نرجع شوي لزمان، ونبدأ رحلتنا من جنوب المملكة."
+      />
+    </Sequence>
+    <Sequence name="03 - Makkah at dusk" from={270} durationInFrames={180}>
+      <FilmShot
+        name="Makkah at dusk"
+        media="makkah-dusk.mp4"
+        kind="video"
+        kicker="حكايات من زمان"
+        caption="بين الجبال والقرى، كانت الأكلات الشعبية تعتمد على مكونات بسيطة."
+      />
+    </Sequence>
+    <Sequence name="04 - Recipes passed through generations" from={435} durationInFrames={180}>
+      <FilmShot
+        name="Historic Jeddah architecture"
+        media="jeddah-balad-rawashin.jpg"
+        kind="image"
+        kicker="من جيل إلى جيل"
+        caption="والوصفات كانت تنتقل من جيل لجيل، وكل بيت يضيف لمسته."
+      />
+    </Sequence>
+    <Sequence name="05 - Historic Jeddah streets" from={600} durationInFrames={180}>
+      <FilmShot
+        name="Historic Al-Balad street"
+        media="jeddah-balad-street.jpg"
+        kind="image"
+        kicker="الحجاز وجدة"
+        caption="ومع مرور السنين، وصلت الحكاية للحجاز... ومشت بين حارات جدة."
+      />
+    </Sequence>
+    <Sequence name="06 - Jeddah today" from={765} durationInFrames={180}>
+      <FilmShot
+        name="Jeddah aerial cityscape"
+        media="jeddah-aerial.mp4"
+        kind="video"
+        kicker="جدة اليوم"
+        caption="واليوم، صار المعصوب حاضر على سفرة الفطور، ولكل محل طريقته."
+      />
+    </Sequence>
+    <Sequence name="07 - Real Masoub dish" from={930} durationInFrames={135}>
+      <FilmShot
+        name="Real Masoub dish photograph"
+        media="masoub-plate.jpg"
+        kind="image"
+        kicker="مكونات بسيطة"
+        caption="خبز وموز وسمن وعسل... نكهة تعرفها أجيال."
+        credit="Food photo: SharabSalam / Wikimedia Commons / CC BY-SA 4.0"
+      />
+    </Sequence>
+    <Sequence name="08 - Closing question" from={1050} durationInFrames={150}>
+      <FilmShot
+        name="Closing question over real Masoub photograph"
+        media="masoub-plate.jpg"
+        kind="image"
+        kicker="ودائمًا فيه سؤال يتكرر..."
+        caption="إيش أفضل محل يسوي معصوب في جدة؟"
+        emphasis
+        credit="Food photo: SharabSalam / Wikimedia Commons / CC BY-SA 4.0"
+      />
+    </Sequence>
+  </AbsoluteFill>
+);
 TSX
 
 sed -i.bak "s/__ABHA_AVAILABLE__/$ABHA_AVAILABLE/" "$SRC_DIR/Composition.tsx"
@@ -330,48 +355,77 @@ cat > "$SRC_DIR/Root.tsx" <<'TSX'
 import {Composition} from "remotion";
 import {MasoubFilm} from "./Composition";
 
-export const RemotionRoot: React.FC = () => {
-  return (
-    <>
-      <Composition
-        id="MyComp"
-        component={MasoubFilm}
-        durationInFrames={1200}
-        fps={30}
-        width={1080}
-        height={1920}
-      />
-    </>
-  );
-};
+export const RemotionRoot: React.FC = () => (
+  <>
+    <Composition
+      id="MyComp"
+      component={MasoubFilm}
+      durationInFrames={1200}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+  </>
+);
 TSX
 
-# احتفظ بالوسائط على الجهاز/داخل Codespace ولا ترفعها إلى المستودع العام.
+cat > "$PROJECT_DIR/VOICEOVER-MASOUB.txt" <<'TXT'
+النص المقترح للتعليق الصوتي — 40 ثانية تقريبًا
+
+قد سألت نفسك يوم من الأيام... المعصوب من وين جاء؟
+
+خلّنا نرجع شوي لزمان، ونبدأ رحلتنا من جنوب المملكة.
+بين الجبال والقرى، كانت الأكلات الشعبية تعتمد على مكونات بسيطة، والوصفات تنتقل من جيل لجيل.
+
+ومع مرور السنين، تنقلت الوصفات بين الناس، وكل بيت أضاف لمسته.
+لين وصلت الحكاية للحجاز، ومشت بين حارات جدة.
+
+واليوم، صار المعصوب حاضر على سفرة الفطور، ولكل محل طريقته.
+
+ودائمًا فيه سؤال يتكرر...
+إيش أفضل محل يسوي معصوب في جدة؟
+
+ملاحظة إنتاجية: بداية الفيلم من الجنوب هي بداية الرحلة البصرية، وليست تأكيدًا موثقًا أن المعصوب نشأ هناك. لا يوجد في هذا المشروع مصدر يحسم مكان أو سنة نشأة المعصوب.
+TXT
+
+cat > "$PROJECT_DIR/MEDIA-SOURCES.md" <<'MD'
+# Masoub Film — media sources and licenses
+
+## Pexels media
+Pexels states that its photos and videos can be used free for personal and commercial projects, may be modified, and do not require attribution. Check the current license before publication: https://www.pexels.com/license/
+
+- Makkah at dusk video (34728592): https://www.pexels.com/video/panoramic-view-of-makkah-at-dusk-34728592/
+- Jeddah aerial cityscape video (35593652): https://www.pexels.com/video/aerial-view-of-jeddah-cityscape-in-saudi-arabia-35593652/
+- Jeddah Corniche waterfront video (34747274): https://www.pexels.com/video/scenic-view-of-jeddah-corniche-sea-and-skyline-34747274/
+- Aseer mountain photograph (35450193): https://www.pexels.com/photo/scenic-mountain-views-in-aseer-province-35450193/
+- Rijal Almaa photograph (35450189): https://www.pexels.com/photo/historic-architecture-in-rijal-almaa-aseer-province-35450189/
+- Historic Jeddah photograph (28506254): https://www.pexels.com/photo/historic-architecture-in-al-balad-jeddah-28506254/
+- Historic Jeddah detail photograph (36230499): https://www.pexels.com/photo/traditional-architecture-in-jeddah-saudi-arabia-36230499/
+- Historic Jeddah street photograph (35890930): https://www.pexels.com/photo/traditional-street-in-al-balad-jeddah-35890930/
+
+## Real Masoub photograph — separate license
+- File: Yemeni Masoob.jpg
+- Author: SharabSalam
+- Source: https://commons.wikimedia.org/wiki/File:Yemeni_Masoob.jpg
+- Direct file: https://upload.wikimedia.org/wikipedia/commons/6/64/Yemeni_Masoob.jpg
+- License: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+- Required credit shown in the film: Food photo: SharabSalam / Wikimedia Commons / CC BY-SA 4.0
+- License link: https://creativecommons.org/licenses/by-sa/4.0/
+- The source file labels the pictured dish as Yemeni Masoob. It is used only as an illustrative photograph of the dish, not as evidence of the dish's origin in Saudi Arabia.
+
+## User-provided footage
+If abha.mp4 already exists in public/media, the opening uses it. Confirm that you have permission to reuse that file in your public video. Otherwise the film falls back to the Aseer mountain photograph.
+MD
+
 GITIGNORE="$PROJECT_DIR/.gitignore"
 touch "$GITIGNORE"
 for pattern in "public/media/*.mp4" "public/media/*.mov" "public/media/*.jpg" "public/media/*.jpeg" "public/media/*.mp3" "public/media/*.wav"; do
   grep -qxF "$pattern" "$GITIGNORE" || printf '%s\n' "$pattern" >> "$GITIGNORE"
 done
 
-cat > "$PROJECT_DIR/MEDIA-SOURCES.md" <<'MD'
-# Masoub Film — media sources
-
-Downloaded Pexels media is used locally in this Remotion project and is excluded from Git by the project's .gitignore.
-
-- Makkah at Dusk video: https://www.pexels.com/video/panoramic-view-of-makkah-at-dusk-34728592/
-- Jeddah Corniche mosque video: https://www.pexels.com/video/beautiful-mosque-by-jeddah-corniche-skyline-31535576/
-- Rijal Almaa photograph: https://www.pexels.com/photo/historic-architecture-in-rijal-almaa-aseer-province-35450189/
-- Historic Jeddah photograph: https://www.pexels.com/photo/historic-architecture-in-al-balad-jeddah-28506254/
-- Historic Jeddah architecture detail: https://www.pexels.com/photo/traditional-architecture-in-jeddah-saudi-arabia-36230499/
-
-Pexels states that its photos and videos can be used for free, including commercial use, and may be modified. Do not redistribute unaltered stock files. See https://www.pexels.com/license/
-
-abha.mp4 is expected to be the user's previously downloaded Saudi Tourism Authority clip. It is used only if it already exists in public/media.
-
-No stock clip of an actual Saudi masoub dish is included. The closing question is therefore shown over real Historic Jeddah footage rather than mislabeling another food as masoub. A real masoub shot or the user's voice recording can be added later.
-MD
-
 echo
-echo "تم تجهيز مشروع حكاية المعصوب داخل my-video."
-echo "الوسائط موجودة في: my-video/public/media"
-echo "افتح Remotion Studio وحدّث المعاينة. التعليق الصوتي غير مضاف بعد؛ أرسل تسجيلك عند جاهزيته."
+echo "اكتمل تجهيز مشروع حكاية المعصوب داخل my-video."
+echo "المقاطع والصور في: my-video/public/media"
+echo "الفيديو عمودي 1080x1920 ومدته 40 ثانية."
+echo "النص الصوتي محفوظ في my-video/VOICEOVER-MASOUB.txt"
+echo "لا يوجد تعليق صوتي مسجل بعد؛ أضف تسجيلك باسم public/media/voiceover.mp3 عندما ترسله."
