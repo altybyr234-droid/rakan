@@ -62,11 +62,11 @@ download_video "34728592" "makkah-dusk.mp4"
 download_video "35593652" "jeddah-aerial.mp4"
 download_video "34747274" "jeddah-waterfront.mp4"
 
-download_image "https://images.pexels.com/photos/35450193/pexels-photo-35450193.jpeg?auto=compress&cs=tinysrgb&w=1600" "aseer-mountain.jpg"
-download_image "https://images.pexels.com/photos/35450189/pexels-photo-35450189.jpeg?auto=compress&cs=tinysrgb&w=1600" "rijal-almaa.jpg"
-download_image "https://images.pexels.com/photos/28506254/pexels-photo-28506254.jpeg?auto=compress&cs=tinysrgb&w=1600" "jeddah-balad-rawashin.jpg"
-download_image "https://images.pexels.com/photos/36230499/pexels-photo-36230499.jpeg?auto=compress&cs=tinysrgb&w=1600" "jeddah-balad-details.jpg"
-download_image "https://images.pexels.com/photos/35890930/pexels-photo-35890930.jpeg?auto=compress&cs=tinysrgb&w=1600" "jeddah-balad-street.jpg"
+download_image "https://images.pexels.com/photos/35450193/pexels-photo-35450193/free-photo-of-scenic-mountain-views-in-aseer-province.jpeg?auto=compress&dpr=1&h=1600&w=1200" "aseer-mountain.jpg"
+download_image "https://images.pexels.com/photos/35450189/pexels-photo-35450189.jpeg?cs=srgb&dl=pexels-mustafa-ahmed-1077802985-35450189.jpg&fm=jpg" "rijal-almaa.jpg"
+download_image "https://images.pexels.com/photos/28506254/pexels-photo-28506254.jpeg?cs=srgb&dl=pexels-abdullah-alallah-314142096-28506254.jpg&fm=jpg" "jeddah-balad-rawashin.jpg"
+download_image "https://images.pexels.com/photos/36230499/pexels-photo-36230499.jpeg?cs=srgb&dl=pexels-moph-36230499.jpg&fm=jpg" "jeddah-balad-details.jpg"
+download_image "https://images.pexels.com/photos/35890930/pexels-photo-35890930.jpeg?cs=srgb&dl=pexels-miguel-cuenca-67882473-35890930.jpg&fm=jpg" "jeddah-balad-street.jpg"
 download_image "https://upload.wikimedia.org/wikipedia/commons/6/64/Yemeni_Masoob.jpg" "masoub-plate.jpg"
 
 ABHA_AVAILABLE=false
@@ -296,7 +296,7 @@ export const MasoubFilm: React.FC = () => (
         media="makkah-dusk.mp4"
         kind="video"
         kicker="حكايات من زمان"
-        caption="بين الجبال والقرى، كانت الأكلات الشعبية تعتمد على مكونات بسيطة."
+        caption="المعصوب من الأكلات الشعبية المعروفة في جازان ومدن مكة."
       />
     </Sequence>
     <Sequence name="04 - Recipes passed through generations" from={435} durationInFrames={180}>
@@ -306,7 +306,7 @@ export const MasoubFilm: React.FC = () => (
         media="jeddah-balad-rawashin.jpg"
         kind="image"
         kicker="من جيل إلى جيل"
-        caption="والوصفات كانت تنتقل من جيل لجيل، وكل بيت يضيف لمسته."
+        caption="لكن بدايته بالضبط عليها أكثر من رواية."
       />
     </Sequence>
     <Sequence name="05 - Historic Jeddah streets" from={600} durationInFrames={180}>
@@ -316,7 +316,7 @@ export const MasoubFilm: React.FC = () => (
         media="jeddah-balad-street.jpg"
         kind="image"
         kicker="الحجاز وجدة"
-        caption="ومع مرور السنين، وصلت الحكاية للحجاز... ومشت بين حارات جدة."
+        caption="فيه من يربطه بالمطبخ اليمني، وفيه من يشوفه أكلة حجازية تطورت مع السنين."
       />
     </Sequence>
     <Sequence name="06 - Jeddah aerial" from={765} durationInFrames={90}>
@@ -326,7 +326,7 @@ export const MasoubFilm: React.FC = () => (
         kind="video"
         durationInFrames={90}
         kicker="جدة اليوم"
-        caption="واليوم، صار المعصوب حاضر على سفرة الفطور، ولكل محل طريقته."
+        caption="ومع الوقت، انتقلت طريقته بين الناس، وكل جيل أضاف لمسته."
       />
     </Sequence>
     <Sequence name="07 - Jeddah waterfront" from={840} durationInFrames={105}>
@@ -336,7 +336,7 @@ export const MasoubFilm: React.FC = () => (
         kind="video"
         durationInFrames={105}
         kicker="من الماضي للحاضر"
-        caption="وتغيّرت الأيام، لكن الأكلات الشعبية بقيت حاضرة."
+        caption="لين صار حاضر على سفرة الفطور في جدة، ولكل محل طريقته."
       />
     </Sequence>
     <Sequence name="08 - Real Masoub dish" from={930} durationInFrames={135}>
@@ -346,7 +346,7 @@ export const MasoubFilm: React.FC = () => (
         kind="image"
         durationInFrames={135}
         kicker="مكونات بسيطة"
-        caption="خبز وموز وسمن وعسل... نكهة تعرفها أجيال."
+        caption="خبز وموز وسمن وعسل... نكهة يعرفها أهل جدة."
         credit="Food photo: SharabSalam / Wikimedia Commons / CC BY-SA 4.0"
       />
     </Sequence>
@@ -393,17 +393,15 @@ cat > "$PROJECT_DIR/VOICEOVER-MASOUB.txt" <<'TXT'
 قد سألت نفسك يوم من الأيام... المعصوب من وين جاء؟
 
 خلّنا نرجع شوي لزمان، ونبدأ رحلتنا من جنوب المملكة.
-بين الجبال والقرى، كانت الأكلات الشعبية تعتمد على مكونات بسيطة، والوصفات تنتقل من جيل لجيل.
-
-ومع مرور السنين، تنقلت الوصفات بين الناس، وكل بيت أضاف لمسته.
-لين وصلت الحكاية للحجاز، ومشت بين حارات جدة.
-
-واليوم، صار المعصوب حاضر على سفرة الفطور، ولكل محل طريقته.
+المعصوب من الأكلات الشعبية المعروفة في جازان ومدن مكة، لكن بدايته بالضبط عليها أكثر من رواية.
+فيه من يربطه بالمطبخ اليمني، وفيه من يشوفه أكلة حجازية تطورت مع السنين.
+ومع الوقت، انتقلت طريقته بين الناس، وكل جيل أضاف لمسته.
+لين صار حاضر على سفرة الفطور في جدة، ولكل محل طريقته.
 
 ودائمًا فيه سؤال يتكرر...
 إيش أفضل محل يسوي معصوب في جدة؟
 
-ملاحظة إنتاجية: بداية الفيلم من الجنوب هي بداية الرحلة البصرية، وليست تأكيدًا موثقًا أن المعصوب نشأ هناك. لا يوجد في هذا المشروع مصدر يحسم مكان أو سنة نشأة المعصوب.
+ملاحظة إنتاجية: بدء الفيلم من الجنوب اختيار بصري، وليس حكمًا بأن المعصوب نشأ في جنوب المملكة. المصادر التي روجعت تذكر وجوده التقليدي في مكة وجازان، وتوثّق اختلاف الروايات حول أصله.
 TXT
 
 cat > "$PROJECT_DIR/MEDIA-SOURCES.md" <<'MD'
