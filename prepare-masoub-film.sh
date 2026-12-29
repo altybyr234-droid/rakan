@@ -62,11 +62,11 @@ download_video "34728592" "makkah-dusk.mp4"
 download_video "35593652" "jeddah-aerial.mp4"
 download_video "34747274" "jeddah-waterfront.mp4"
 
-download_image "https://images.pexels.com/photos/35450193/pexels-photo-35450193.jpeg?cs=srgb&dl=pexels-mustafa-ahmed-1077802985-35450193.jpg&fm=jpg" "aseer-mountain.jpg"
-download_image "https://images.pexels.com/photos/35450189/pexels-photo-35450189.jpeg?cs=srgb&dl=pexels-mustafa-ahmed-1077802985-35450189.jpg&fm=jpg" "rijal-almaa.jpg"
-download_image "https://images.pexels.com/photos/28506254/pexels-photo-28506254.jpeg?cs=srgb&dl=pexels-abdullah-alallah-314142096-28506254.jpg&fm=jpg" "jeddah-balad-rawashin.jpg"
-download_image "https://images.pexels.com/photos/36230499/pexels-photo-36230499.jpeg?cs=srgb&dl=pexels-moph-36230499.jpg&fm=jpg" "jeddah-balad-details.jpg"
-download_image "https://images.pexels.com/photos/35890930/pexels-photo-35890930.jpeg?cs=srgb&dl=pexels-miguel-cuenca-67882473-35890930.jpg&fm=jpg" "jeddah-balad-street.jpg"
+download_image "https://images.pexels.com/photos/35450193/pexels-photo-35450193/free-photo-of-scenic-mountain-views-in-aseer-province.jpeg?auto=compress&dpr=1&h=750&w=1260" "aseer-mountain.jpg"
+download_image "https://images.pexels.com/photos/35450189/pexels-photo-35450189/free-photo-of-historic-architecture-in-rijal-almaa-aseer-province.jpeg?auto=compress&dpr=1&h=750&w=1260" "rijal-almaa.jpg"
+download_image "https://images.pexels.com/photos/28506254/pexels-photo-28506254/free-photo-of-historic-architecture-in-al-balad-jeddah.jpeg?auto=compress&dpr=1&h=750&w=1260" "jeddah-balad-rawashin.jpg"
+download_image "https://images.pexels.com/photos/36230499/pexels-photo-36230499/free-photo-of-traditional-architecture-in-jeddah-saudi-arabia.jpeg?auto=compress&dpr=1&h=750&w=1260" "jeddah-balad-details.jpg"
+download_image "https://images.pexels.com/photos/35890930/pexels-photo-35890930/free-photo-of-traditional-street-in-al-balad-jeddah.jpeg?auto=compress&dpr=1&h=750&w=1260" "jeddah-balad-street.jpg"
 download_image "https://upload.wikimedia.org/wikipedia/commons/6/64/Yemeni_Masoob.jpg" "masoub-plate.jpg"
 
 ABHA_AVAILABLE=false
