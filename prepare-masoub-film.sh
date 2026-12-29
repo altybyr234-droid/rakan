@@ -62,11 +62,11 @@ download_video "34728592" "makkah-dusk.mp4"
 download_video "35593652" "jeddah-aerial.mp4"
 download_video "34747274" "jeddah-waterfront.mp4"
 
-download_image "https://images.pexels.com/photos/35450193/pexels-photo-35450193.jpeg?cs=srgb&dl=pexels-mustafa-ahmed-1077802985-35450193.jpg&fm=jpg" "aseer-mountain.jpg"
-download_image "https://images.pexels.com/photos/35450189/pexels-photo-35450189.jpeg?cs=srgb&dl=pexels-mustafa-ahmed-1077802985-35450189.jpg&fm=jpg" "rijal-almaa.jpg"
-download_image "https://images.pexels.com/photos/28506254/pexels-photo-28506254.jpeg?cs=srgb&dl=pexels-abdullah-alallah-314142096-28506254.jpg&fm=jpg" "jeddah-balad-rawashin.jpg"
-download_image "https://images.pexels.com/photos/36230499/pexels-photo-36230499.jpeg?cs=srgb&dl=pexels-moph-36230499.jpg&fm=jpg" "jeddah-balad-details.jpg"
-download_image "https://images.pexels.com/photos/35890930/pexels-photo-35890930.jpeg?cs=srgb&dl=pexels-miguel-cuenca-67882473-35890930.jpg&fm=jpg" "jeddah-balad-street.jpg"
+download_image "https://images.pexels.com/photos/35450193/pexels-photo-35450193.jpeg?auto=compress&cs=tinysrgb&w=1600" "aseer-mountain.jpg"
+download_image "https://images.pexels.com/photos/35450189/pexels-photo-35450189.jpeg?auto=compress&cs=tinysrgb&w=1600" "rijal-almaa.jpg"
+download_image "https://images.pexels.com/photos/28506254/pexels-photo-28506254.jpeg?auto=compress&cs=tinysrgb&w=1600" "jeddah-balad-rawashin.jpg"
+download_image "https://images.pexels.com/photos/36230499/pexels-photo-36230499.jpeg?auto=compress&cs=tinysrgb&w=1600" "jeddah-balad-details.jpg"
+download_image "https://images.pexels.com/photos/35890930/pexels-photo-35890930.jpeg?auto=compress&cs=tinysrgb&w=1600" "jeddah-balad-street.jpg"
 download_image "https://upload.wikimedia.org/wikipedia/commons/6/64/Yemeni_Masoob.jpg" "masoub-plate.jpg"
 
 ABHA_AVAILABLE=false
@@ -94,7 +94,6 @@ import {
   interpolate,
   staticFile,
   useCurrentFrame,
-  useVideoConfig,
 } from "remotion";
 
 const ABHA_AVAILABLE = __ABHA_AVAILABLE__;
@@ -107,6 +106,7 @@ type FilmShotProps = {
   caption: string;
   emphasis?: boolean;
   credit?: string;
+  durationInFrames: number;
 };
 
 const FilmShot: React.FC<FilmShotProps> = ({
@@ -117,9 +117,9 @@ const FilmShot: React.FC<FilmShotProps> = ({
   caption,
   emphasis,
   credit,
+  durationInFrames,
 }) => {
   const frame = useCurrentFrame();
-  const {durationInFrames} = useVideoConfig();
   const fadeIn = interpolate(frame, [0, 15], [0, 1], {
     easing: Easing.bezier(0.22, 1, 0.36, 1),
     extrapolateLeft: "clamp",
@@ -272,6 +272,7 @@ export const MasoubFilm: React.FC = () => (
     <Sequence name="01 - Southern Saudi opening" from={0} durationInFrames={150}>
       <FilmShot
         name="Southern Saudi mountains"
+        durationInFrames={150}
         media={ABHA_AVAILABLE ? "abha.mp4" : "aseer-mountain.jpg"}
         kind={ABHA_AVAILABLE ? "video" : "image"}
         kicker="جنوب المملكة"
@@ -281,6 +282,7 @@ export const MasoubFilm: React.FC = () => (
     <Sequence name="02 - Rijal Almaa" from={135} durationInFrames={150}>
       <FilmShot
         name="Rijal Almaa real photograph"
+        durationInFrames={150}
         media="rijal-almaa.jpg"
         kind="image"
         kicker="بداية الرحلة"
@@ -290,6 +292,7 @@ export const MasoubFilm: React.FC = () => (
     <Sequence name="03 - Makkah at dusk" from={270} durationInFrames={180}>
       <FilmShot
         name="Makkah at dusk"
+        durationInFrames={180}
         media="makkah-dusk.mp4"
         kind="video"
         kicker="حكايات من زمان"
@@ -299,6 +302,7 @@ export const MasoubFilm: React.FC = () => (
     <Sequence name="04 - Recipes passed through generations" from={435} durationInFrames={180}>
       <FilmShot
         name="Historic Jeddah architecture"
+        durationInFrames={180}
         media="jeddah-balad-rawashin.jpg"
         kind="image"
         kicker="من جيل إلى جيل"
@@ -308,36 +312,50 @@ export const MasoubFilm: React.FC = () => (
     <Sequence name="05 - Historic Jeddah streets" from={600} durationInFrames={180}>
       <FilmShot
         name="Historic Al-Balad street"
+        durationInFrames={180}
         media="jeddah-balad-street.jpg"
         kind="image"
         kicker="الحجاز وجدة"
         caption="ومع مرور السنين، وصلت الحكاية للحجاز... ومشت بين حارات جدة."
       />
     </Sequence>
-    <Sequence name="06 - Jeddah today" from={765} durationInFrames={180}>
+    <Sequence name="06 - Jeddah aerial" from={765} durationInFrames={90}>
       <FilmShot
         name="Jeddah aerial cityscape"
         media="jeddah-aerial.mp4"
         kind="video"
+        durationInFrames={90}
         kicker="جدة اليوم"
         caption="واليوم، صار المعصوب حاضر على سفرة الفطور، ولكل محل طريقته."
       />
     </Sequence>
-    <Sequence name="07 - Real Masoub dish" from={930} durationInFrames={135}>
+    <Sequence name="07 - Jeddah waterfront" from={840} durationInFrames={105}>
+      <FilmShot
+        name="Jeddah Corniche waterfront"
+        media="jeddah-waterfront.mp4"
+        kind="video"
+        durationInFrames={105}
+        kicker="من الماضي للحاضر"
+        caption="وتغيّرت الأيام، لكن الأكلات الشعبية بقيت حاضرة."
+      />
+    </Sequence>
+    <Sequence name="08 - Real Masoub dish" from={930} durationInFrames={135}>
       <FilmShot
         name="Real Masoub dish photograph"
         media="masoub-plate.jpg"
         kind="image"
+        durationInFrames={135}
         kicker="مكونات بسيطة"
         caption="خبز وموز وسمن وعسل... نكهة تعرفها أجيال."
         credit="Food photo: SharabSalam / Wikimedia Commons / CC BY-SA 4.0"
       />
     </Sequence>
-    <Sequence name="08 - Closing question" from={1050} durationInFrames={150}>
+    <Sequence name="09 - Closing question" from={1050} durationInFrames={150}>
       <FilmShot
         name="Closing question over real Masoub photograph"
         media="masoub-plate.jpg"
         kind="image"
+        durationInFrames={150}
         kicker="ودائمًا فيه سؤال يتكرر..."
         caption="إيش أفضل محل يسوي معصوب في جدة؟"
         emphasis
